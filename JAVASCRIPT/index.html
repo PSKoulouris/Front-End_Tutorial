@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+
+<h1>Mangez-sain</h1>
+<h2>Ouvert/fermé</h2>
+<h3></h3>
+<h4></h4>
+
+
+
+<script>
+        const now = new Date();
+        let hours = now.getHours();
+        hours = 11;
+        let minutes = now.getMinutes();
+        minutes = 50;
+       
+
+        // Exercice 1 : affichez "ouvert" entre 12h et 14h.
+
+       if (hours >= 12 && hours <= 14) {
+             document.querySelector("h2").innerHTML = "Ouvert"; 
+             document.querySelector("h2").style.color ="green";
+       } else {
+              document.querySelector("h2").innerHTML = "Fermé";
+              document.querySelector("h2").style.color ="red";
+       }
+       
+        // Exercice 2 : affichez "ouvert" entre 12h et 14h et entre 19h et 23h et "fermé" sinon
+       if ((hours >= 12 && hours <= 14) || (hours >= 19 && hours <= 23)) {
+         document.querySelector("h3").innerHTML = "Ouvert"; 
+         document.querySelector("h3").style.color ="green";
+       } else {
+        document.querySelector("h3").innerHTML = "Fermé"; 
+        document.querySelector("h3").style.color ="red";
+       }
+
+        // Exercice 3 : affichez "ouvre bientot" à partir de 11h45 et de 18h45.
+       
+        if ((hours >= 12 && hours <= 14) || (hours >= 19 && hours <= 23)) {
+         document.querySelector("h4").innerHTML = "Ouvert"; 
+       } else if (((hours >= 11 && minutes >= 45) && hours < 12 ) || ((hours >= 18 && minutes >= 45) && hours < 19)) {
+         document.querySelector("h4").innerHTML = "Ouvre bientôt"; 
+         document.querySelector("h4").style.color ="orange";
+       } else {
+         document.querySelector("h4").innerHTML = "Fermé";
+       }
+        
+       /*const openSoon = (hours == 11 || hours == 18) && minutes >= 45
+       if(openSoon) {
+         document.querySelector("h4").innerHTML = "ouvre bientot";
+
+       } */
+
+        // Exercice 4 : affichez "ferme bientot"... aux bonnes horaires
+
+
+        // BONUS : Affiche le temps restant avant ouverture/fermeture ... "ouvre dans 12 minutes"
+
+        const tempsRestant = 60 - minutes
+
+    </script>
+    
+</body>
+</html>

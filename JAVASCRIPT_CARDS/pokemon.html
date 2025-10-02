@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        body{
+            background-color: azure;
+        }
+
+        article{
+            width: 300px;
+            padding: 10px;
+            margin: 10px;
+            text-align: center;
+            background-color: white; 
+            /*https://cssgenerator.org/box-shadow-css-generator.html#google_vignette*/
+            box-shadow: 10px 10px 80px -31px rgba(0,0,0,0.75);
+            border-radius: 20px;
+            display: inline-block;
+
+            transition: ease-in-out duration 2s;
+        }
+        
+
+        article img{
+            width: 100%;
+        }
+        .male{
+            border: 5px solid lightblue
+        }
+        .female{
+            border: 5px solid lightpink
+        }
+        .baby{
+            border: 5px solid violet
+        }
+        .dnone{
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Nos acteurs</h1>
+    <nav>
+        <button id="btn-all">ALL</button>
+        <button id="btn-female">Female</button>
+        <button id="btn-male">Male</button>
+        <button id="btn-baby">Baby</button>
+    </nav>
+    <section>
+        <article>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Dwayne_%22The_Rock%22_Johnson_Visits_the_Pentagon_%2841%29_%28cropped%29.jpg/960px-Dwayne_%22The_Rock%22_Johnson_Visits_the_Pentagon_%2841%29_%28cropped%29.jpg" alt="">
+            <p>Dwayne Johnson</p>
+        </article>
+    </section>
+
+     <script src="pokemon.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make a Request</title>
+</head>
+<body>
+    <a href = "index.html">Retour</a>
+    <h1> Make a Request: </h1>
+    <!-- Pour faire un formulaure il faut un form et un boutton du type submit-->
+
+    <form netlify>
+        <input tabindex = "1"type = "email" name = "mail" placeholder="Type your email">
+        <br>
+        <input type = "hidden"> <!-- input for hidden information such as cooke or key information for backend-->
+        <select name = "votre demande">
+            <option value = "service1">option 1</option>
+            <option value = "service2">option 2</option>
+            <option value = "service3">option 3</option>
+        </select>
+        <br>
+        <textarea name = "description" placeholder="Request"></textarea>
+        <button type = "submit">Envoyer</button>
+        <button type = "reset">Cancel</button>
+    </form>
+</body>
+</html>

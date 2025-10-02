@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+     <h1>Fetch Get</h1>
+    <section>
+        <article>
+            <h1></h1>
+            <p></p>
+        </article>
+    </section>
+
+
+     <script>
+		    /*On test en "local" pour faire une code qui fonctionne*/ 
+            
+            const picArray = [
+  {
+    "user": "friend1",
+    "message": "Awesome !"
+  },
+  {
+    "user": "friend4",
+    "message": "J'adore ces images"
+  },
+  {
+    "user": "friend3",
+    "message": "L'exercice est pas facile!"
+  },
+  {
+    "user": "friend2",
+    "message": "On va y arriver!"
+  }
+]
+  
+        const modele = document.querySelector('article')
+
+        function refreshPics(tableau){
+            for (const pic of tableau) {
+                const clone = modele.cloneNode(true)
+                document.querySelector('section').append(clone)
+                clone.querySelector('h1').innerHTML = pic.user
+                clone.querySelector('p').innerHTML = pic.message
+            }
+            modele.remove()
+        }
+
+        refreshPics(picArray)
+
+    
+
+        /* Appel en GET vers une backend/API 
+        fetch('https://simple-comments-api.onrender.com/comments')
+            .then(response => response.json())
+            .then( data => refreshPics(data) )
+            .catch(error => console.log(error))*/
+    </script>
+    
+</body>
+</html>

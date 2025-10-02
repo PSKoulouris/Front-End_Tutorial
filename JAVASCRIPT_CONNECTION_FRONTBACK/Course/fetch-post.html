@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+</head>
+<body>
+    
+    <body>
+    <form action="example.php">
+        <input id="lienImg" type="url" placeholder="http://lienDeLimage">
+        <input id="descImg" type="text" placeholder="Description de l'image">
+        <input id="pass" type="password">
+        <button type="submit">Créer</button>
+    </form>
+    <script>
+        // 1 - capture de la soumission du formulaire 
+        document.querySelector('form').addEventListener('submit', function(event){
+            event.preventDefault(); // on empèche la redirection vers la page d'action
+            
+            // 2 - récupération des inputs
+            const lienValue = document.querySelector('#lienImg').value
+            const descValue = document.querySelector('#descImg').value
+            // const passValue = document.querySelector('#pass').value
+            // console.log(lienValue, descValue, passValue)
+            // console.log(passValue.match(/^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[a-zA-Z]).{8,}$/))        
+            
+            // 3 - Envoyer les info des input à l'API / Backend
+            // Je créer ma lettre avec les champs que le serveur me demande
+            const bodyData = {
+                user: descValue,
+                message: lienValue
+            }
+            // Je créer l'enveloppe avec le destinataire, la méthode et 
+            // Je choisi quelle lettre mettre dans l'enveloppe
+            fetch('https://simple-comments-api.onrender.com/comments', {
+                method:'POST',
+                body: JSON.stringify(bodyData)
+            })  .then(res => res.json())
+                .then(data => console.log(data))
+                .catch(err=> console.error(err))
+        })
+    </script>
+
+</body>
+</html>

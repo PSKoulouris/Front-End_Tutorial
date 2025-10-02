@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+
+    <h1>Fetch Get</h1>
+    <section>
+        <article>
+            <img src="" alt="">
+            <p></p>
+        </article>
+    </section>
+
+   <script>
+		    /*On test en "local" pour faire une code qui fonctionne 
+        const picArray = [
+            {
+                "albumId": 1,
+                "id": 1,
+                "title": "accusamus beatae ad facilis cum similique qui sunt",
+                "url": "https://via.placeholder.com/600/92c952",
+                "thumbnailUrl": "https://via.placeholder.com/150/92c952"
+            },
+            {
+                "albumId": 1,
+                "id": 2,
+                "title": "reprehenderit est deserunt velit ipsam",
+                "url": "https://via.placeholder.com/600/771796",
+                "thumbnailUrl": "https://via.placeholder.com/150/771796"
+            }
+        ]
+            */
+        const modele = document.querySelector('article')
+
+        function refreshPics(tableau){
+            for (const pic of tableau) {
+                const clone = modele.cloneNode(true)
+                document.querySelector('section').append(clone)
+                clone.querySelector('p').innerHTML = pic.title
+            }
+        }
+
+       //
+
+        /* Appel en GET vers une backend/API */
+        fetch('https://jsonplaceholder.typicode.com/photos')
+            .then(response => response.json())
+            .then( data => refreshPics(data) )
+            .catch(error => console.log(error))
+    </script>
+    
+</body>
+</html>
